@@ -1,11 +1,7 @@
-import andersenImage from '../../asets/Andersen.png';
-import baseBlocksImage from '../../asets/BaseBlocks.png';
-import publicisImage from '../../asets/Publicis.png';
 import {ProjectsSection} from './ProjectsSection';
 
 const experience = [
     {
-        image: publicisImage,
         company: 'Publicis Groupe',
         years: '2023–2026',
         role: 'Front-end Engineer',
@@ -15,7 +11,6 @@ const experience = [
         linkedin: 'https://www.linkedin.com/company/publicis-groupe/',
     },
     {
-        image: andersenImage,
         company: 'Andersen Lab',
         years: '2021–2023',
         role: 'Front-end Developer',
@@ -25,7 +20,6 @@ const experience = [
         linkedin: 'https://www.linkedin.com/company/andersen-softwaredev/',
     },
     {
-        image: baseBlocksImage,
         company: 'Base Blocks',
         years: '2019–2021',
         role: 'JavaScript Developer',
@@ -39,16 +33,8 @@ const experience = [
 export function Projects() {
     return (
         <ProjectsSection id="experience" title="Work Experience">
-            {experience.map(({image, company, years, role, project, description, website, linkedin}) => (
-                <article className="projects__project" key={company}>
-                    <img
-                        className="projects__image"
-                        src={image}
-                        alt={`${company} homepage`}
-                        width={2256}
-                        height={1440}
-                        loading="lazy"
-                    />
+            {experience.map(({company, years, role, project, description, website, linkedin}) => (
+                <article className="projects__project projects__project--experience" key={company}>
                     <h3>{company}</h3>
                     <p className="projects__role">
                         <span>{role}</span>
