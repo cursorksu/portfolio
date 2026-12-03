@@ -1,38 +1,71 @@
 .App {
   text-align: center;
-}
+  position: relative;
+  color: #1e1919;
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+  .permanent-background {
+    background: url('./asets/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+  .download-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    position: fixed;
+    top: 40px;
+    left: 50px;
+    z-index: 1;
+  }
+
+  @media (max-width: 800px) {
+    .download-cv {
+      top: 1rem;
+      left: 1rem;
+    }
+  }
+
+  .e-mail {
+    padding: 20px clamp(1rem, 7vw, 100px);
+    max-width: calc(100% - 2rem);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    background: rgba(252, 248, 218, 0.9);
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Kite One', system-ui, sans-serif;
+    font-size: clamp(1rem, 3.4vw, 3rem);
+    z-index: 1;
+    color: #1e1919;
+    text-decoration: none;
+
+    &:hover {
+      transition: background 0.3s ease-in-out;
+      background: rgba(252, 248, 218, 0.6);
+    }
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
 
-.App-link {
-  color: #61dafb;
-}
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+
+button {
+  border: none;
+  border-radius: 5px;
+  background-color: #1e1919;
+  color: #fff;
+  padding: 10px 20px;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #333;
   }
 }

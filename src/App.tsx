@@ -1,26 +1,67 @@
-import React from 'react';
-import logo from './logo.svg';
+import {useEffect, useState} from 'react';
 import './App.css';
+import {DownloadIcon} from './icons/DownloadIcon';
+import {Hero} from './screens/Hero/Hero';
+import {About} from "./screens/About/About";
+import {Background} from './screens/Background/Background';
+import {Projects} from './screens/Projects/Projects';
+import {Skills} from './screens/Skills/Skills';
+import {CodeExamples} from './screens/Projects/CodeExamples';
+import {Contacts} from './screens/Contacts/Contacts';
+import {ScreenPager} from './screens/ScreenPager/ScreenPager';
+
+const screens = [
+    {id: 'home', title: 'Home', View: Hero},
+    {id: 'about', title: 'About', View: About},
+    {id: 'background', title: 'Background', View: Background},
+    {id: 'experience', title: 'Work Experience', View: Projects},
+    {id: 'skills', title: 'Skills', View: Skills},
+    {id: 'code-examples', title: 'Code Examples', View: CodeExamples},
+    {id: 'contacts', title: 'Work With Me', View: Contacts},
+];
+
+const mobileScreenQuery = '(max-width: 800px), (hover: none) and (pointer: coarse)';
+
+function getScreenIndex() {
+    const fragment = window.location.hash.slice(1);
+    const id = fragment === 'projects' ? 'experience' : fragment;
+    return Math.max(0, screens.findIndex((screen) => screen.id === id));
+}
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [activeIndex, setActiveIndex] = useState(getScreenIndex);
+
+    useEffect(() => {
+        function followFragment() {
+            const index = getScreenIndex();
+            setActiveIndex(index);
+            if (window.location.hash && window.matchMedia?.(mobileScreenQuery).matches) {
+                document.getElementById(screens[index].id)?.scrollIntoView?.({behavior: 'instant' as ScrollBehavior});
+            }
+        }
+
+        followFragment();
+        window.addEventListener('hashchange', followFragment);
+        return () => window.removeEventListener('hashchange', followFragment);
+    }, []);
+
+    return (
+        <div className="App">
+            <div className="permanent-background"/>
+            <button className="download-cv" type="button">
+                <DownloadIcon/>
+                Download CV
+            </button>
+            <main className="portfolio-slides">
+                {screens.map(({id, View}, index) => (
+                    <div className="portfolio-slide" data-active={index === activeIndex || undefined} key={id}>
+                        <View/>
+                    </div>
+                ))}
+            </main>
+            <ScreenPager screens={screens} activeIndex={activeIndex}/>
+        </div>
+    );
 }
 
 export default App;

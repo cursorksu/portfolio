@@ -1,3 +1,58 @@
+html {
+  overflow: hidden;
+}
+
+.portfolio-slide {
+  display: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable both-edges;
+}
+
+.portfolio-slide[data-active] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-slide[data-active] > * {
+    animation: slide-reveal 360ms ease-out;
+  }
+}
+
+@media (max-width: 800px), (hover: none) and (pointer: coarse) {
+  html {
+    overflow: auto;
+    scroll-snap-type: y mandatory;
+  }
+
+  .portfolio-slide {
+    display: block;
+    height: auto;
+    overflow: visible;
+    scrollbar-gutter: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .portfolio-slide[data-active] > * {
+    animation: none;
+  }
+}
+
+@keyframes slide-reveal {
+  from {
+    opacity: 0.18;
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',

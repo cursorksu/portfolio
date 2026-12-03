@@ -1,0 +1,110 @@
+.contacts {
+  --contacts-gutter: clamp(1.5rem, 6vw, 7.5rem);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(1.1rem, 3vh, 2rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 11vh, 8rem) var(--contacts-gutter) clamp(2rem, 6vh, 4rem);
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: left;
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -9vw;
+    bottom: -27vw;
+    width: min(112%, 75rem);
+    aspect-ratio: 1319 / 1193;
+    background: url('../../asets/shape_11.png') no-repeat center / contain;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+}
+
+.contacts__title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 calc(-1 * var(--contacts-gutter)) 0 0;
+  font: 400 clamp(2.9rem, 8.15vw, 8.5rem)/0.96 'Marcellus', Georgia, serif;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    flex: 0 1 19vw;
+    margin-top: 0.13em;
+    border-top: 1px solid currentColor;
+    opacity: 0.65;
+  }
+}
+
+.contacts__intro {
+  margin: 0;
+  font: 400 clamp(1.125rem, 2.2vw, 2rem)/1.4 'Kite One', system-ui, sans-serif;
+}
+
+.contacts__content {
+  --contacts-strip: clamp(1.65rem, 3.8vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  align-self: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-bottom: var(--contacts-strip);
+  background: linear-gradient(rgb(252 248 218 / 62%) 0 0) bottom / 100% var(--contacts-strip) no-repeat;
+}
+
+.contacts__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contacts__list {
+  min-width: 0;
+  margin: 0;
+}
+
+.contacts__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem 1rem;
+  padding: clamp(0.55rem, 1.1vw, 1rem) 0;
+  border-bottom: 1px solid rgb(30 25 25 / 22%);
+
+  dt {
+    color: #524446;
+    font: 400 clamp(0.95rem, 1.2vw, 1.1rem)/1.3 'Marcellus', Georgia, serif;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  a {
+    color: inherit;
+    font: 400 clamp(1rem, 2vw, 1.9rem)/1.3 'Kite One', system-ui, sans-serif;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.16em;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .contacts__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

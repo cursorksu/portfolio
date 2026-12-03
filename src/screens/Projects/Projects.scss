@@ -1,0 +1,186 @@
+.projects {
+  --projects-gutter: clamp(1.5rem, 6vw, 7.5rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1.75rem, 4.5vh, 3.5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 11vh, 8rem) var(--projects-gutter) clamp(2rem, 6vh, 4rem);
+  box-sizing: border-box;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.projects__still,
+.projects__rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.projects__still {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: clamp(20rem, 53vw, 55rem);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: clamp(1rem, 2.4vw, 2.6rem) solid rgb(164 137 190 / 30%);
+    border-radius: 50%;
+    right: -9%;
+    bottom: -27%;
+    transform: rotate(-35deg) scaleY(0.65);
+  }
+
+  &::after {
+    right: 3%;
+    bottom: -40%;
+    border-color: rgb(191 127 158 / 24%);
+    transform: rotate(30deg) scaleY(0.55);
+  }
+}
+
+.projects[data-rings-ready] .projects__still {
+  visibility: hidden;
+}
+
+.projects__rings {
+  opacity: 0.54;
+}
+
+.projects__title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0 calc(-1 * var(--projects-gutter)) 0 0;
+  font: 400 clamp(2.9rem, 8.15vw, 8.5rem)/0.96 'Marcellus', Georgia, serif;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    flex: 0 1 17vw;
+    border-top: 1px solid currentColor;
+    margin-top: 0.13em;
+    opacity: 0.65;
+  }
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.projects__project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  h3 {
+    margin: 1rem 0 0.4rem;
+    font: 400 clamp(1.6rem, 2.5vw, 2.6rem)/1.1 'Marcellus', Georgia, serif;
+  }
+
+  p {
+    margin: 0;
+    font: 400 clamp(1rem, 1.4vw, 1.25rem)/1.45 'Kite One', system-ui, sans-serif;
+  }
+
+  .projects__role {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.8rem;
+    justify-content: space-between;
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    color: #524446;
+  }
+
+  h4 {
+    margin: 0.9rem 0 0.3rem;
+    font: 400 clamp(1.2rem, 1.55vw, 1.5rem)/1.2 'Marcellus', Georgia, serif;
+  }
+}
+
+.projects__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font: 400 1rem/1.4 'Kite One', system-ui, sans-serif;
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.projects__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.projects__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem clamp(0.8rem, 2vw, 2rem);
+  background: rgb(252 248 218 / 68%);
+}
+
+.projects__email {
+  margin-left: auto;
+  color: inherit;
+  font: 400 clamp(1rem, 2.1vw, 2rem)/1.45 'Kite One', system-ui, sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.projects__motion {
+  visibility: hidden;
+  padding: 0.3rem 0;
+  background: none;
+  color: inherit;
+  font: 400 0.9rem/1.4 'Kite One', system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.projects[data-rings-ready] .projects__motion {
+  visibility: visible;
+
+  &:hover {
+    background: none;
+    text-decoration: underline;
+  }
+}
+
+.projects__email:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects[data-rings-ready] .projects__motion {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .projects__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects__title::after {
+    flex-basis: 12vw;
+  }
+}
