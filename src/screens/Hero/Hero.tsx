@@ -4,7 +4,11 @@ import './Hero.scss';
 export function Hero() {
     return (
         <header className="hero" id="home">
-            <div className="hero__companion" aria-hidden="true"/>
+            <div className="hero__companion" aria-hidden="true">
+                <span className="hero__companion-eye hero__companion-eye--left"/>
+                <span className="hero__companion-eye hero__companion-eye--right"/>
+                <span className="hero__companion-smile"/>
+            </div>
             <h1 className="hero__title">
         <span>
           Professional<br/>

@@ -26,26 +26,72 @@
   top: clamp(0.75rem, 3.5vh, 2rem);
   right: clamp(0.9rem, 4vw, 4rem);
   width: clamp(3.7rem, 7.3vw, 7.5rem);
-  aspect-ratio: 192 / 208;
-  // Original Codex companion spritesheet by OpenAI.
-  background: url('https://persistent.oaistatic.com/codex/pets/v1/codex-spritesheet-v4.webp') no-repeat 0 0 / 800% 900%;
-  filter: hue-rotate(43deg) saturate(0.55) brightness(1.2) drop-shadow(0 0.45rem 0.8rem rgb(89 58 103 / 15%));
+  aspect-ratio: 6 / 5;
+  color: #705783;
+  filter: drop-shadow(0 0.35rem 0.55rem rgb(92 65 108 / 23%));
   pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 10% 7% at 29% 66%, #f6d5e0 10%, transparent),
+      radial-gradient(ellipse 10% 7% at 72% 66%, #f6d5e0 10%, transparent),
+      radial-gradient(ellipse at 37% 16%, #f9f0fd, #e6d6f2 51%, #c8addd 100%);
+    mask:
+      radial-gradient(ellipse 25% 35% at 47% 42%, #000 96%, transparent),
+      radial-gradient(ellipse 22% 29% at 73% 52%, #000 96%, transparent),
+      radial-gradient(ellipse 20% 27% at 24% 57%, #000 96%, transparent),
+      radial-gradient(ellipse 44% 24% at 50% 66%, #000 96%, transparent);
+  }
+}
+
+.hero__companion-eye {
+  position: absolute;
+  top: 53%;
+  width: 5.5%;
+  height: 10%;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hero__companion-eye--left {
+  left: 36%;
+}
+
+.hero__companion-eye--right {
+  right: 34%;
+}
+
+.hero__companion-smile {
+  position: absolute;
+  top: 60%;
+  left: 46%;
+  width: 10%;
+  height: 8%;
+  border-bottom: clamp(1px, 0.15vw, 2px) solid currentColor;
+  border-radius: 0 0 55% 55%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero__companion {
-    animation: companion-wink 4s steps(1);
+    animation: companion-float 4s ease-in-out infinite;
+  }
+
+  .hero__companion-eye--right {
+    animation: companion-wink 4s ease-in-out infinite;
   }
 }
 
+@keyframes companion-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.4rem); }
+}
+
 @keyframes companion-wink {
-  0%, 90%, 100% { background-position: 0 0; }
-  22% { background-position: 14.285714% 0; }
-  27% { background-position: 28.571429% 0; }
-  48% { background-position: 42.857143% 0; }
-  68% { background-position: 57.142857% 0; }
-  84% { background-position: 71.428571% 0; }
+  0%, 47%, 57%, 100% { transform: scaleY(1); }
+  51%, 53% { transform: scaleY(0.18); }
 }
 
 .name {
