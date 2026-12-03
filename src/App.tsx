@@ -52,10 +52,10 @@ function App() {
     return (
         <div className="App">
             <div className="permanent-background"/>
-            <button className="download-cv" type="button">
+            <a className="download-cv" href={`${process.env.PUBLIC_URL}/Oksana_Salohubova_CV.pdf`} download>
                 <DownloadIcon/>
                 Download CV
-            </button>
+            </a>
             <main className="portfolio-slides">
                 {screens.map(({id, View}, index) => (
                     <div className="portfolio-slide" data-active={index === activeIndex || undefined} key={id}>

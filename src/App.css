@@ -19,6 +19,7 @@
     top: 40px;
     left: 50px;
     z-index: 1;
+    text-decoration: none;
   }
 
   @media (max-width: 800px) {
@@ -54,7 +55,8 @@
 
 
 
-button {
+button,
+.download-cv {
   border: none;
   border-radius: 5px;
   background-color: #1e1919;
