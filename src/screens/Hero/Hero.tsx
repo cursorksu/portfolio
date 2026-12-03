@@ -4,6 +4,7 @@ import './Hero.scss';
 export function Hero() {
     return (
         <header className="hero" id="home">
+            <div className="hero__companion" aria-hidden="true"/>
             <h1 className="hero__title">
         <span>
           Professional<br/>
