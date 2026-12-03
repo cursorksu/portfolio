@@ -1,4 +1,7 @@
-# Getting Started with Create React App
+# portfolio
+Portfolio Salohubova Oksana - Full-Stack Engineer
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
