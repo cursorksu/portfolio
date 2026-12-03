@@ -13,13 +13,11 @@ export function About() {
                 </div>
                 <div className="about__copy">
                     <h3>I am Oksana Salohubova</h3>
-                    <p>I'm always learning and genuinely curious about how things work. I build web applications
-                        with <b>React</b>,<b>Vue</b>, and <b>Node.js</b>, and work with <b>Azure</b>, <b>AWS</b>,
-                        and <b>Firebase</b>. <br/>
-                        I enjoy solving performance challenges,
-                        digging into the details, and finding solutions that make a product faster and more
-                        user-friendly.  <br/>
-                        I rely on attention to detail, a creative approach, and enthusiasm in my work.</p>
+                    <p>Frontend Software Engineer with 7 years of professional experience building scalable web applications, enterprise platforms, and data-driven solutions.</p>
+                    <p>I specialize in React, TypeScript, and modern frontend architecture, with hands-on experience in Vue, Node.js, Azure, AWS, and Firebase.</p>
+                    <p>Throughout my career, I have worked on international projects involving business intelligence, CRM systems, complex data visualization, and reusable component libraries.</p>
+                    <p>I combine technical expertise with a creative approach, focusing on performance, maintainability, and intuitive user experiences.</p>
+                    <p>Based in Amsterdam, Netherlands. Open to remote and hybrid opportunities.</p>
                 </div>
                 <a className="e-mail" href={contactEmailHref}>
                     {contactEmail}

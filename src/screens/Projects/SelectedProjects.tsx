@@ -1,9 +1,10 @@
 import {ProjectsSection} from './ProjectsSection';
-import './CodeExamples.scss';
+import {portfolioImages} from './portfolioImages';
+import './SelectedProjects.scss';
 
 const examples = [
     {
-        cover: 'pokedex',
+        image: portfolioImages.pokedex,
         title: 'Pokédex',
         years: '2018',
         category: 'Take-home assignment',
@@ -13,7 +14,7 @@ const examples = [
         demo: 'https://cursorksu.github.io/pokemon/',
     },
     {
-        cover: 'presentcard',
+        image: portfolioImages.presentCard,
         title: 'PresentCard',
         years: '2025',
         category: 'Personal web app',
@@ -23,7 +24,7 @@ const examples = [
         demo: 'https://presentcard-3ed05.web.app/',
     },
     {
-        cover: 'lessons',
+        image: portfolioImages.kidsSpiritualUniverse,
         title: 'Kids Spiritual Universe',
         years: '2020–2026',
         category: 'Personal education project',
@@ -35,23 +36,19 @@ const examples = [
     },
 ];
 
-export function CodeExamples() {
+export function SelectedProjects() {
     return (
-        <ProjectsSection id="code-examples" title="Code Examples">
-            {examples.map(({cover, title, years, category, description, stack, github, demo, githubNote}) => (
+        <ProjectsSection id="selected-projects" title="Selected Projects">
+            {examples.map(({image, title, years, category, description, stack, github, demo, githubNote}) => (
                 <article className="projects__project" key={title}>
-                    <div className={`code-examples__cover code-examples__cover--${cover}`} aria-hidden="true">
-                        <span/>
-                        <span/>
-                        <span/>
-                    </div>
+                    <img className="projects__image" src={image} alt={`${title} application screenshot`} loading="lazy" decoding="async"/>
                     <h3>{title}</h3>
                     <p className="projects__role">
                         <span>{category}</span>
                         <span>{years}</span>
                     </p>
-                    <p className="code-examples__description">{description}</p>
-                    <p className="code-examples__stack">{stack}</p>
+                    <p className="selected-projects__description">{description}</p>
+                    <p className="selected-projects__stack">{stack}</p>
                     <div className="projects__links">
                         <a
                             href={github}
@@ -59,7 +56,7 @@ export function CodeExamples() {
                             rel="noopener noreferrer"
                             aria-label={`${title} on GitHub${githubNote ? `, ${githubNote.toLowerCase()}` : ''}`}
                         >
-                            GitHub{githubNote && <span className="code-examples__access"> ({githubNote.toLowerCase()})</span>}
+                            GitHub{githubNote && <span className="selected-projects__access"> ({githubNote.toLowerCase()})</span>}
                         </a>
                         <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${title} live demo`}>Live Demo</a>
                     </div>

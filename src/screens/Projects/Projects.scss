@@ -123,8 +123,12 @@
   }
 }
 
-.projects__project--experience {
-  border-top: 1px solid rgb(30 25 25 / 28%);
+.projects__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  background: rgb(252 248 218 / 50%);
 }
 
 .projects__footer {

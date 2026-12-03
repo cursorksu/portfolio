@@ -6,7 +6,7 @@ import {About} from "./screens/About/About";
 import {Background} from './screens/Background/Background';
 import {Projects} from './screens/Projects/Projects';
 import {Skills} from './screens/Skills/Skills';
-import {CodeExamples} from './screens/Projects/CodeExamples';
+import {SelectedProjects} from './screens/Projects/SelectedProjects';
 import {Contacts} from './screens/Contacts/Contacts';
 import {ScreenPager} from './screens/ScreenPager/ScreenPager';
 
@@ -16,15 +16,19 @@ const screens = [
     {id: 'background', title: 'Background', View: Background},
     {id: 'experience', title: 'Work Experience', View: Projects},
     {id: 'skills', title: 'Skills', View: Skills},
-    {id: 'code-examples', title: 'Code Examples', View: CodeExamples},
+    {id: 'selected-projects', title: 'Selected Projects', View: SelectedProjects},
     {id: 'contacts', title: 'Work With Me', View: Contacts},
 ];
 
 const mobileScreenQuery = '(max-width: 800px), (hover: none) and (pointer: coarse)';
+const legacyScreenIds = new Map([
+    ['projects', 'experience'],
+    ['code-examples', 'selected-projects'],
+]);
 
 function getScreenIndex() {
     const fragment = window.location.hash.slice(1);
-    const id = fragment === 'projects' ? 'experience' : fragment;
+    const id = legacyScreenIds.get(fragment) ?? fragment;
     return Math.max(0, screens.findIndex((screen) => screen.id === id));
 }
 

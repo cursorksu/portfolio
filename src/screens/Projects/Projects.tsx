@@ -1,8 +1,10 @@
 import {ProjectsSection} from './ProjectsSection';
+import {portfolioImages} from './portfolioImages';
 
 const experience = [
     {
         company: 'Publicis Groupe',
+        image: portfolioImages.publicis,
         years: '2023–2026',
         role: 'Front-end Engineer',
         project: 'Insights / Analyze',
@@ -12,6 +14,7 @@ const experience = [
     },
     {
         company: 'Andersen Lab',
+        image: portfolioImages.andersen,
         years: '2021–2023',
         role: 'Front-end Developer',
         project: 'CRM systems',
@@ -21,6 +24,7 @@ const experience = [
     },
     {
         company: 'Base Blocks',
+        image: portfolioImages.baseBlocks,
         years: '2019–2021',
         role: 'JavaScript Developer',
         project: 'Reflow & Komposer',
@@ -33,8 +37,9 @@ const experience = [
 export function Projects() {
     return (
         <ProjectsSection id="experience" title="Work Experience">
-            {experience.map(({company, years, role, project, description, website, linkedin}) => (
-                <article className="projects__project projects__project--experience" key={company}>
+            {experience.map(({company, image, years, role, project, description, website, linkedin}) => (
+                <article className="projects__project" key={company}>
+                    <img className="projects__image" src={image} alt={`${company} homepage`} loading="lazy" decoding="async"/>
                     <h3>{company}</h3>
                     <p className="projects__role">
                         <span>{role}</span>

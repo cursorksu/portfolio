@@ -18,7 +18,7 @@ export function Background() {
                         <span>National Aerospace University “Kharkiv Aviation Institute”</span>
                     </a>
                     <p>Specialist Diploma in Engineering</p>
-                    <p>Economist-Manager <span aria-hidden="true">·</span> Average grade 4.6</p>
+                    <p>Economist-Manager</p>
                 </div>
                 <div className="background__languages">
                     <h3>Languages</h3>
@@ -31,7 +31,7 @@ export function Background() {
             </div>
             <div className="background__work">
                 <p>Based in Amsterdam, Netherlands</p>
-                <p>Prefer remote or hybrid work</p>
+                <p>Open to remote and hybrid opportunities</p>
             </div>
         </section>
     );
